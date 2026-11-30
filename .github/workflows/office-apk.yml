@@ -80,7 +80,7 @@ jobs:
   emulator:
     needs: build
     runs-on: ubuntu-24.04
-    timeout-minutes: 90
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
 
@@ -100,57 +100,36 @@ jobs:
           yes | "$SDKMANAGER" --licenses >/dev/null || true
           "$SDKMANAGER" --install "platform-tools"
 
-      - name: Enable KVM (harmless when unavailable)
+      - name: Enable KVM
         run: |
-          set +e
+          set -Eeuo pipefail
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
-          exit 0
+          test -r /dev/kvm
+          test -w /dev/kvm
 
-      - name: Boot arm64 Android and run the on-device self-test
+      # Match the guest to the host. ARM64 libraries run through Android's
+      # native bridge, checked below. Physical ARM64/Fire OS remains a separate test.
+      - name: Run offline Android self-test with ARM64 translation
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 30
-          target: default
-          arch: arm64-v8a
+          api-level: 35
+          target: google_apis
+          arch: x86_64
           profile: pixel_2
           cores: 4
           ram-size: 4096M
           heap-size: 512M
           disk-size: 8192M
-          emulator-boot-timeout: 1800
-          disable-linux-hw-accel: true
+          emulator-boot-timeout: 600
+          disable-linux-hw-accel: false
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot -memory 4096
-          script: |
-            set -Eeuo pipefail
-            adb wait-for-device
-            adb shell getprop ro.product.cpu.abi
-            APK="$RUNNER_TEMP/apk/UniShelf-Office-selftest-debug.apk"
-            adb install -r "$APK"
-            adb logcat -c
-            adb shell am start -W -n com.unishelf.app/org.unishelf.office.OfficeActivity --ez UNISHELF_SELFTEST true
-            RESULT="/sdcard/Android/data/com.unishelf.app/files/selftest-result.txt"
-            for i in $(seq 1 90); do
-              if adb shell test -f "$RESULT"; then
-                break
-              fi
-              sleep 5
-            done
-            adb shell cat "$RESULT" || true
-            adb pull "$RESULT" "$RUNNER_TEMP/selftest-result.txt" || true
-            adb logcat -d -s UniShelfSelfTest:V UniShelfOffice:V LibreOfficeKit:V AndroidRuntime:E > "$RUNNER_TEMP/logcat.txt" || true
-            if ! adb shell grep -q '^result=PASS$' "$RESULT"; then
-              echo '::error title=On-device LibreOffice self-test failed::See logcat artifact'
-              exit 1
-            fi
-            echo 'On-device LibreOffice self-test passed'
+          script: bash tools/run-office-selftest.sh "$RUNNER_TEMP/apk/UniShelf-Office-selftest-debug.apk" "$RUNNER_TEMP/runtime-evidence"
 
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: unishelf-office-runtime-diagnostics
-          path: |
-            ${{ runner.temp }}/selftest-result.txt
-            ${{ runner.temp }}/logcat.txt
+          path: ${{ runner.temp }}/runtime-evidence/
           if-no-files-found: warn

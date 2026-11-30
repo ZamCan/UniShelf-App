@@ -708,7 +708,9 @@ public class OfficeActivity extends Activity implements OfficeEngine.Listener {
         final File result = new File(resultDir, "selftest-result.txt");
         final int width = 512;
         final int height = 512;
-        engine.render(width, height, 0, 0, 512, 512, new OfficeEngine.RenderCallback() {
+        engine.render(width, height, 0, 0,
+                (int) engine.getWidthTwip(), (int) engine.getHeightTwip(),
+                new OfficeEngine.RenderCallback() {
             @Override public void onRendered(java.nio.ByteBuffer pixels, int w, int h) {
                 int nonWhite = 0;
                 byte[] row = new byte[w * 4];
@@ -719,7 +721,7 @@ public class OfficeActivity extends Activity implements OfficeEngine.Listener {
                         int b = row[i] & 0xFF;
                         int g = row[i + 1] & 0xFF;
                         int r = row[i + 2] & 0xFF;
-                        if (r < 250 || g < 250 || b < 250) nonWhite++;
+                        if ((row[i + 3] & 0xFF) > 0 && (r < 250 || g < 250 || b < 250)) nonWhite++;
                     }
                 }
                 final int painted = nonWhite;
@@ -749,7 +751,7 @@ public class OfficeActivity extends Activity implements OfficeEngine.Listener {
                                         out.append("pdfBytes=").append(pdfFile.length()).append('\n');
                                         out.append("pdfError=").append(pdfError == null ? "" : pdfError).append('\n');
                                         out.append("elapsedMs=").append(System.currentTimeMillis() - start).append('\n');
-                                        if (docxFile.length() <= 1000 || pdfFile.length() <= 1000 || painted <= 0) {
+                                        if (pdfError != null || docxFile.length() <= 1000 || pdfFile.length() <= 1000 || painted <= 0) {
                                             out.append("result=FAIL\n");
                                             writeSelfTestResult(out.toString());
                                             finish();
@@ -770,15 +772,18 @@ public class OfficeActivity extends Activity implements OfficeEngine.Listener {
     }
 
     private void writeSelfTestResult(String text) {
-        try {
-            File dir = getExternalFilesDir(null) != null ? getExternalFilesDir(null) : getCacheDir();
-            File file = new File(dir, "selftest-result.txt");
-            FileOutputStream out = new FileOutputStream(file);
-            out.write(text.getBytes("UTF-8"));
-            out.close();
-            android.util.Log.i("UniShelfSelfTest", text);
-        } catch (Throwable t) {
-            android.util.Log.e("UniShelfSelfTest", "result write failed", t);
+        android.util.Log.i("UniShelfSelfTest", text);
+        // Always make results retrievable with adb run-as, including when
+        // scoped storage prevents access to the external files directory.
+        File[] dirs = { getFilesDir(), getExternalFilesDir(null) };
+        for (File dir : dirs) {
+            if (dir == null) continue;
+            try (FileOutputStream out = new FileOutputStream(new File(dir, "selftest-result.txt"))) {
+                out.write(text.getBytes("UTF-8"));
+                out.getFD().sync();
+            } catch (IOException e) {
+                android.util.Log.e("UniShelfSelfTest", "result write failed", e);
+            }
         }
     }
 

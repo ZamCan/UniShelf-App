@@ -78,6 +78,16 @@ def main():
         return 1
 
     activity = ACTIVITY % (data_lines(), data_lines(), data_lines())
+    activity += """        <activity android:name="org.unishelf.notes.NotesActivity" android:label="UniShelf Notes" android:exported="true" android:windowSoftInputMode="adjustResize" android:theme="@android:style/Theme.Material.Light.NoActionBar">
+            <intent-filter><action android:name="android.intent.action.VIEW"/><category android:name="android.intent.category.DEFAULT"/><category android:name="android.intent.category.BROWSABLE"/><data android:host="notes" android:scheme="unishelf"/></intent-filter>
+        </activity>
+        <activity android:name="org.unishelf.notes.NotionActivity" android:label="Notion (optional)" android:exported="true" android:theme="@android:style/Theme.Material.Light.NoActionBar">
+            <intent-filter><action android:name="android.intent.action.VIEW"/><category android:name="android.intent.category.DEFAULT"/><category android:name="android.intent.category.BROWSABLE"/><data android:host="notion-callback" android:scheme="unishelf"/></intent-filter>
+        </activity>
+        <activity android:name="org.unishelf.library.LibraryActivity" android:label="UniShelf Library" android:exported="true" android:theme="@android:style/Theme.Material.Light.NoActionBar">
+            <intent-filter><action android:name="android.intent.action.VIEW"/><category android:name="android.intent.category.DEFAULT"/><category android:name="android.intent.category.BROWSABLE"/><data android:host="library" android:scheme="unishelf"/></intent-filter>
+        </activity>
+"""
     text = text.replace(insert_before, activity + insert_before, 1)
     text = text.replace(
         'android:extractNativeLibs="false"',
