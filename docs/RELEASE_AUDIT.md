@@ -30,3 +30,11 @@ Audit basis: repository `main`, commits through `9b6bd93`, original APK augmenta
 - Do not ship a placeholder OAuth client or developer-owned Notion credential.
 
 The app should be called a debug/integration build until the outstanding items above are tested on a real supported Android device and the release credentials are configured.
+
+## Security audit snapshot (2026-11-30)
+
+- Secret scan of tracked source: no private-key blocks, OAuth tokens, Appwrite keys, Notion tokens, or Google API keys found.
+- Baseline APK identity and checksum were verified by `tools/audit-baseline-apk.py`.
+- The baseline declares INTERNET, media-read, foreground-service, wake-lock, advertising-ID, and `REQUEST_INSTALL_PACKAGES` permissions. These are inherited from the original APK and require product/privacy review before Amazon submission; they are not proof that every permission is needed by the final build.
+- The augmentation manifest now sets `usesCleartextTraffic=false` and makes `ScannerActivity` non-exported. Share receiving remains exported because Android shares require an exported receiver; it accepts content URIs and does not accept filesystem paths or network addresses.
+- Emulator runtime evidence is still unavailable for the latest build because the hosted runner failed at KVM setup before APK execution. The build and structural verification job passed.
