@@ -14,11 +14,11 @@ Audit basis: repository `main`, commits through `9b6bd93`, original APK augmenta
 
 ## Not verified / release blockers
 
-- The original editable Flutter project is absent. The existing home/navigation UX cannot be safely redesigned from compiled Dart AOT resources.
+- The original editable Flutter project is absent from the repository and local source search. The recovered APK is real and includes Flutter AOT (`libapp.so`), Flutter engine, ML Kit OCR native code, and scanner model assets, but AOT code cannot reliably reconstruct maintainable Dart source. The existing home/navigation UX cannot be safely redesigned from compiled Dart AOT resources.
 - Physical ARM64 and Fire OS execution has not been demonstrated. The emulator uses x86_64 with ARM64 native translation.
 - Full Writer, Calc, and Impress acceptance coverage is not present; the automated native test is a Writer smoke test.
-- OCR, geometric document-boundary detection, perspective correction, crop handles, and PDF multi-page assembly are not implemented by the current scanner activity.
-- Nearby peer-to-peer transfer is not implemented. The tested transport is Android's share/content-URI mechanism.
+- The recovered baseline APK does contain bundled ML Kit OCR models (`assets/mlkit-google-ocr-models/**`), `libmlkit_google_ocr_pipeline.so`, and compiled strings for `google_mlkit_text_recognizer`, `DOCSCAN_DETECT_MODULE_ID`, `DOCSCAN_CROP_MODULE_ID`, and `DOCSCAN_ENHANCE_MODULE_ID`. These prove the baseline app packages OCR/document-scan components, but execution and the editable Dart integration cannot be verified from the AOT binary alone. The native augmentation scanner currently does not call that pipeline.
+- The recovered baseline APK contains compiled UI strings for `Share nearby`, `Receive nearby`, `pick_nearby`, and `.ushelfpkg` export. This establishes that a nearby-sharing flow exists in the compiled baseline, but its protocol and runtime behavior cannot be audited or modified without the original Flutter source. The newly added native receiver uses Android share/content-URI transport.
 - Production signing identity, Google OAuth, Drive, Appwrite, and per-user Notion credentials are not configured. Credentials must be supplied through release secrets.
 - The latest emulator workflow attempts failed during hosted-runner KVM setup before APK execution; this is infrastructure failure, not application evidence.
 
