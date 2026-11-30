@@ -725,8 +725,16 @@ public class OfficeActivity extends Activity implements OfficeEngine.Listener {
                     }
                 }
                 final int painted = nonWhite;
-                engine.uno(".uno:InsertText",
-                        "{\"text\":{\"type\":\"string\",\"value\":\" UniShelfSelfTestOK \"}}", true);
+                // Exercise the same native key-event path used by the editor.
+                // A UNO InsertText command can be rejected when a freshly opened
+                // document has no active text selection; the acceptance test
+                // must prove that user-edit input is persisted.
+                final String selfTestText = " UniShelfSelfTestOK ";
+                for (int i = 0; i < selfTestText.length(); i++) {
+                    int code = selfTestText.charAt(i);
+                    engine.postKey(code, 0, false);
+                    engine.postKey(code, 0, true);
+                }
                 uiHandler.postDelayed(new Runnable() {
                     @Override public void run() {
                         final File docx = new File(resultDir, "selftest-out.docx");
