@@ -92,7 +92,7 @@ def main():
             <intent-filter><action android:name="android.intent.action.VIEW"/><category android:name="android.intent.category.DEFAULT"/><category android:name="android.intent.category.BROWSABLE"/><data android:mimeType="audio/*"/></intent-filter>
             <intent-filter><action android:name="android.intent.action.VIEW"/><category android:name="android.intent.category.DEFAULT"/><category android:name="android.intent.category.BROWSABLE"/><data android:mimeType="video/*"/></intent-filter>
         </activity>
-        <activity android:name="org.unishelf.share.ScannerActivity" android:label="UniShelf Scanner" android:exported="true" android:screenOrientation="portrait" android:theme="@android:style/Theme.Material.Light.NoActionBar" />
+        <activity android:name="org.unishelf.share.ScannerActivity" android:label="UniShelf Scanner" android:exported="false" android:screenOrientation="portrait" android:theme="@android:style/Theme.Material.Light.NoActionBar" />
         <activity android:name="org.unishelf.share.ShareInboxActivity" android:label="Share to UniShelf" android:exported="true" android:theme="@android:style/Theme.Material.Light.NoActionBar">
             <intent-filter><action android:name="android.intent.action.SEND"/><category android:name="android.intent.category.DEFAULT"/><data android:mimeType="*/*"/></intent-filter>
             <intent-filter><action android:name="android.intent.action.SEND_MULTIPLE"/><category android:name="android.intent.category.DEFAULT"/><data android:mimeType="*/*"/></intent-filter>
@@ -102,7 +102,7 @@ def main():
     if 'android.permission.CAMERA' not in text:
         text = text.replace('<application ', '<uses-permission android:name="android.permission.CAMERA"/>\n    <application ', 1)
     text = text.replace(
-        'android:extractNativeLibs="false"',
+        'android:extractNativeLibs="true" android:largeHeap="true" android:usesCleartextTraffic="false"',
         'android:extractNativeLibs="true" android:largeHeap="true"',
         1,
     )
