@@ -101,13 +101,15 @@ def main():
     text = text.replace(insert_before, activity + insert_before, 1)
     if 'android.permission.CAMERA' not in text:
         text = text.replace('<application ', '<uses-permission android:name="android.permission.CAMERA"/>\n    <application ', 1)
-    text = text.replace(
-        'android:extractNativeLibs="true" android:largeHeap="true" android:usesCleartextTraffic="false"',
-        'android:extractNativeLibs="true" android:largeHeap="true"',
-        1,
-    )
-    if "android:extractNativeLibs=\"true\"" not in text:
-        print("extractNativeLibs flag was not patched", file=sys.stderr)
+    flags = 'android:extractNativeLibs="true" android:largeHeap="true" android:usesCleartextTraffic="false"'
+    if 'android:extractNativeLibs="false"' in text:
+        text = text.replace('android:extractNativeLibs="false"', flags, 1)
+    elif 'android:extractNativeLibs=' not in text:
+        text = text.replace('<application ', '<application ' + flags + ' ', 1)
+    elif 'android:usesCleartextTraffic=' not in text:
+        text = text.replace('android:extractNativeLibs="true"', flags, 1)
+    if 'android:extractNativeLibs="true"' not in text:
+        print('extractNativeLibs flag was not patched', file=sys.stderr)
         return 1
     if args.debug and "android:debuggable=" not in text:
         # apktool --debug also does this, but making it explicit keeps builds
