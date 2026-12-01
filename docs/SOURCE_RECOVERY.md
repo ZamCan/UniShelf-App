@@ -38,3 +38,14 @@ projects, and records available `flutter`, `dart`, `jadx`, `apktool`, `aapt2`,
 Do not commit recovered private credentials, signing keys, OAuth secrets,
 keystores, user databases, or tokens. Preserve the original APK unchanged and
 record checksums before any augmentation.
+
+## Current search result
+
+The authorized GitHub search was performed against both UniShelf repositories:
+
+* `ZamCan/UniShelf-App` contains release APK workflows, native augmentation sources, and recovery tooling. Its branches and release assets contain no `pubspec.yaml`, Dart tree, source archive, or Flutter project.
+* `ZamCan/UniShelf` is the website repository. Its tree contains Next.js website files and no Flutter project, Dart files, Android project, or source archive.
+* Releases expose only `UniShelf-arm64-v8a.apk`, `UniShelf-armeabi-v7a.apk`, and the separate AI pack ZIP. No editable source artifact is published.
+* The shared Android download locations contain the same `UniShelf-arm64-v8a.apk`; its preserved SHA-256 is `f67f918ad2e7f615f8a344dfd84f3aff7e05187ad763963258f3998084613902`.
+
+`DeskSuite` was found locally and has a separate repository, package identity, branding, and application name. It is intentionally excluded from UniShelf source recovery and must not be substituted for the missing UniShelf project.
