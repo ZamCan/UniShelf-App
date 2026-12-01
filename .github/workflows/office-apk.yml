@@ -63,6 +63,9 @@ jobs:
           grep -q "package: name='com.unishelf.app'" "$RUNNER_TEMP/badging.txt"
           "$ANDROID_HOME/build-tools/35.0.0/aapt2" dump xmltree --file AndroidManifest.xml "$APK" > "$RUNNER_TEMP/manifest.txt"
           grep -q 'org.unishelf.office.OfficeActivity' "$RUNNER_TEMP/manifest.txt"
+          grep -q 'org.unishelf.share.ScannerActivity' "$RUNNER_TEMP/manifest.txt"
+          grep -q 'org.unishelf.share.ShareInboxActivity' "$RUNNER_TEMP/manifest.txt"
+          grep -q 'android.permission.CAMERA' "$RUNNER_TEMP/manifest.txt"
           grep -q 'extractNativeLibs' "$RUNNER_TEMP/manifest.txt"
           unzip -l "$APK" | grep -q 'classes2.dex'
           unzip -l "$APK" | grep -q 'lib/arm64-v8a/liblo-native-code.so'
