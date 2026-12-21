@@ -140,7 +140,8 @@ void main(List<String> args) {
     html.contains('href="#evidence"') && html.contains('id="evidence"'),
     'Contents link matches heading',
   );
-  final brief = doc.verdict(), long = doc.verdict(inlineWordLimit: 1);
+  final brief = doc.verdict(shareCoverDetails: true),
+      long = doc.verdict(inlineWordLimit: 1, shareCoverDetails: true);
   check(
     brief.text == plain && brief.printableHtml == null,
     'Short Verdict uses plain text',

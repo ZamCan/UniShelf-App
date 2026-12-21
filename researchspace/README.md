@@ -32,8 +32,8 @@ recover its widget source, use an AI API, or alter BookSpace.
   reference/optional page locator. Only references belonging to included answer blocks
   appear in export. This core never opens or attaches source file bytes.
 - Use a single `assemble()` snapshot for preview and export. Output is plain text or
-  standalone printable A4 HTML; native Save as PDF, numbered contents and editable
-  Word export are Flutter integration work. No shell or browser access from this code.
+  standalone printable A4 HTML or editable Word. Native Save as PDF and page-numbered
+  contents are still Flutter integration work. No shell or browser access from this code.
 - Verdict prepares copyable research text or printable HTML for longer work plus a
   draft-specific supervisor instruction. Preview the resulting packet and ask the
   student before copying/sharing externally. The private idea, private notes and
@@ -45,12 +45,38 @@ recover its widget source, use an AI API, or alter BookSpace.
   the printed section order and that the marker and source PDF are absent.
 
 ## Verify
-Requires Dart 3.3 or later. No third-party runtime dependencies.
+Requires Dart 3.3 or later. Word packages use the pinned Dart archive library.
 ```sh
+dart pub get
 dart analyze
 dart run tool/verify.dart
+dart run tool/verify_documents.dart /tmp/ResearchSpace.docx
 dart run tool/verify.dart /tmp/researchspace-demo.html
 ```
+
+## Cover, document intake and Word
+- Feed the selected course profile into `Draft(courseDefaults: ...)` or call
+  `cover.syncCourse`. Project overrides take precedence (including an explicit
+  blank); a reset returns to inheritance. Saved project state records overrides,
+  not a copy of the course profile. A new preview snapshot reflects new defaults.
+- `ResearchIntake.fromUtf8Text` can accept a plain-text file; PDF/Word readers
+  and camera OCR can provide ordered `SourcePage` text. A plain-text block number
+  is not a verified printed page number. Keep the original file in the host app,
+  separately from original extracted text and the user's edited excerpts.
+- `suggest` is local keyword relevance ranking, not an AI model or academic
+  verification. It ignores standalone labeled page numbers in ranking, never
+  removes meaningful numbers, and never automatically selects or inserts text.
+  The editor works on selected paragraphs in source order; confirm before insertion.
+  Save review edits in private storage via `toStorage`; restore rejects changed
+  original blocks. No automatic citations: the student confirms source details.
+- `makeAcademicDocx` creates editable Word OOXML from the existing export
+  snapshot. Defaults are A4, one-inch margins, 12-point Times New Roman, 1.5-line
+  spacing, headings, linked contents and a page-number field. These are defaults,
+  not an assertion of a particular institution’s requirements. Set Word-specific
+  font, margins and spacing with `AcademicWordStyle`. Word layouts and page fields
+  rely on the reader to paginate. Verdict omits identifying cover fields by default.
+- Follow up in the actual Flutter checkout with document picking, parsing/OCR,
+  an editable review screen, on-device print-to-PDF and a test on a real handset.
 
 Academic starting points: [OpenStax research methods](https://openstax.org/books/introduction-sociology-3e/pages/2-2-research-methods),
 [MIT research reports](https://web.mit.edu/21w732/www/Handouts/scientific-paper.htm),
