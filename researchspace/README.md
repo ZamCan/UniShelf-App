@@ -3,6 +3,10 @@
 This additive Dart package models the workflow. It does not modify UniShelf’s published APK,
 recover its widget source, use an AI API, or alter BookSpace.
 
+## Engineering handoff
+- [Product design and engineering requirements](docs/ENGINEERING_SPEC.md): ResearchSpace, Field Reports and the shared academic document system.
+- [Implementation sequence and acceptance gates](docs/IMPLEMENTATION_HANDOFF.md): start here when continuing the build.
+
 ## Writing versus publication
 - Writing starts at the researcher’s private idea, then builds a publishable problem statement.
   It progresses through aims/objectives/questions, literature, design, evidence, analysis,
