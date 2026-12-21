@@ -1,0 +1,6 @@
+name: unishelf_researchspace
+description: Offline research writing and assembly for UniShelf.
+version: 0.1.0
+publish_to: none
+environment:
+  sdk: '>=3.3.0 <4.0.0'
