@@ -2,7 +2,7 @@
 
 Read [Engineering Specification](ENGINEERING_SPEC.md) and the [Dart foundation README](../README.md). These files define two sidebar workspaces and one shared document pipeline.
 
-**24 Dec 2026 product decision:** also read and implement the [cross-device Office strategy](../../docs/CROSS_DEVICE_OFFICE_STRATEGY.md). Native mobile Writer and academic workspaces share the document pipeline; mobile Excel/PowerPoint use preview, optional external editor and computer handoff. Desktop uses installed Office-compatible editors with managed save-back. Reciprocal platform download and secure file handoff must use verified packages and actual transfer evidence. Follow its acceptance gates; do not build a second full Office suite or remove existing verified capabilities.
+**24 Dec 2026 product decision:** also read and implement the [cross-device Office strategy](../../docs/CROSS_DEVICE_OFFICE_STRATEGY.md). Native mobile Writer and academic workspaces share the document pipeline; mobile Excel/PowerPoint use real native offline workbook/deck viewing, optional external editor and computer handoff only for advanced editing. Writer exports actual PDF documents offline. The strategy's §2A prohibits superficial Dart parsing and image-only Office previews; apply real local engine and independent per-format acceptance gates. Desktop uses installed Office-compatible editors with managed save-back. Reciprocal platform download and secure file handoff must use verified packages and actual transfer evidence. Follow its acceptance gates; do not build a second full Office suite or remove existing verified capabilities.
 
 ## 0. Verify the actual checkout
 - Inspect the current Git status, instructions and working branch; preserve changes already present.
