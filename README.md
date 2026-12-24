@@ -3,9 +3,9 @@ UniShelf Android app releases (APKs) — offline-first university study workspac
 
 ## Current product direction (24 Dec 2026)
 
-Read [Cross-device Office strategy](docs/CROSS_DEVICE_OFFICE_STRATEGY.md) before further engineering. Android requires an integrated Writer for real DOCX editing and PDF export, plus premium offline native format-aware readers for spreadsheets, presentations, PDFs and other verified formats. Desktop handoff is for advanced editing, never required just to read a supported document. Desktop uses installed compatible Office editors and verified save-back. Both devices guide users to the appropriate verified installers. Existing academic workspaces remain native.
+Read [Cross-device Office strategy](docs/CROSS_DEVICE_OFFICE_STRATEGY.md) and [Open-source engine reconnaissance](docs/OFFICE_ENGINE_RECONNAISSANCE.md) before engineering. Latest direction: Android targets native-capability offline Writer, Sheets and Slides, genuine DOCX/XLSX/PPTX creation and editing, PDF export and premium format-aware readers. Desktop handoff is optional, not a mobile limitation. Windows/Linux use installed compatible editors and managed save-back, with optional native engine evaluation later. Both devices guide users to verified installers. Preserve BookSpace, ResearchSpace, Field Reports and offline academic authoring.
 
-This supersedes the three-editor product direction below for future production development; the APK augmentation is historical experimental evidence, not the recovered Flutter app or a release.
+The historical APK augmentation below is feasibility evidence, not the recovered Flutter app or a production build. Implement the expanded target in the original actual Flutter source and verify per format on real devices.
 
 ## Historical UniShelf V2 Office augmentation
 
