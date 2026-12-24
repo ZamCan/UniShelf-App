@@ -2,6 +2,8 @@
 
 Read [Engineering Specification](ENGINEERING_SPEC.md) and the [Dart foundation README](../README.md). These files define two sidebar workspaces and one shared document pipeline.
 
+**24 Dec 2026 product decision:** also read and implement the [cross-device Office strategy](../../docs/CROSS_DEVICE_OFFICE_STRATEGY.md). Native mobile Writer and academic workspaces share the document pipeline; mobile Excel/PowerPoint use preview, optional external editor and computer handoff. Desktop uses installed Office-compatible editors with managed save-back. Reciprocal platform download and secure file handoff must use verified packages and actual transfer evidence. Follow its acceptance gates; do not build a second full Office suite or remove existing verified capabilities.
+
 ## 0. Verify the actual checkout
 - Inspect the current Git status, instructions and working branch; preserve changes already present.
 - Confirm the shipping Flutter source by locating its root pubspec.yaml, app entry point, real sidebar and Android app identity. The app GitHub repo historically held APK/recovery tooling; do not treat any pubspec in the additive researchspace package as proof the shipping app has been recovered.
