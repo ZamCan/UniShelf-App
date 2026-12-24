@@ -4,6 +4,8 @@ Status: approved direction for implementation in the UniShelf app repository; th
 
 ## Product boundaries and sidebar design
 
+**24 Dec 2026 platform decision:** [Cross-device Office integration and installation](../../docs/CROSS_DEVICE_OFFICE_STRATEGY.md) governs document editing, file revisions, desktop integration and reciprocal installation. The guided research/field-report writing engine and academic DOCX/PDF export remain native; use the shared mobile Writer rather than duplicate authoring. Desktop external edits are revisions of exported documents, not implicit mutations of research answers.
+
 **BookSpace** is the shelf for materials. **ResearchSpace** and **Field Reports** are two distinct sidebar destinations below BookSpace. On a compact phone, use the same labels in the app drawer. ResearchSpace starts from an idea and a research question; Field Reports starts from a placement, visit, or set of observations. They share private storage, an academic editor, evidence review, document design and export. Do not create two editors or two export stacks. Keep UniStudio as a viewer/editor where already supported; do not substitute DeskSuite.
 
 On a desktop, use a project/section rail, a focused editor, and a contextual progress/evidence panel. On mobile, show one question or log entry at a time, with Previous/Next, an outline drawer, Undo, and a preview button. Put design controls behind a dedicated panel; do not make them compete with writing. Support large text, screen-reader labels, keyboard navigation and status labels that remain meaningful without colour.
