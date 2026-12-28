@@ -1,6 +1,10 @@
 # UniShelf-App
 UniShelf Android app releases (APKs) — offline-first university study workspace
 
+## Unified academic product direction (28 Dec 2026)
+
+Read the [Academic Connect master prompt](docs/ACADEMIC_CONNECT_MASTER_PROMPT.md) and [Codex engineering instructions](AGENTS.md). UniShelf targets a complete independent offline academic app and a two-way ChatGPT plugin through one shared, authenticated remote MCP service. Engineering proceeds together on `feature/chatgpt-plugin`; `main` is stable production. The existing ResearchSpace branch is transitional until its work and active task references are safely preserved. This is an implementation direction, not a claim that the connected service or multi-platform builds are released.
+
 ## Current product direction (24 Dec 2026)
 
 Read [Cross-device Office strategy](docs/CROSS_DEVICE_OFFICE_STRATEGY.md) and [Open-source engine reconnaissance](docs/OFFICE_ENGINE_RECONNAISSANCE.md) before engineering. Latest direction: Android targets native-capability offline Writer, Sheets and Slides, genuine DOCX/XLSX/PPTX creation and editing, PDF export and premium format-aware readers. Desktop handoff is optional, not a mobile limitation. Windows/Linux use installed compatible editors and managed save-back, with optional native engine evaluation later. Both devices guide users to verified installers. Preserve BookSpace, ResearchSpace, Field Reports and offline academic authoring.
