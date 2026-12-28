@@ -7,7 +7,7 @@ Read [Engineering Specification](ENGINEERING_SPEC.md) and the [Dart foundation R
 ## 0. Verify the actual checkout
 - Inspect the current Git status, instructions and working branch; preserve changes already present.
 - Confirm the shipping Flutter source by locating its root pubspec.yaml, app entry point, real sidebar and Android app identity. The app GitHub repo historically held APK/recovery tooling; do not treat any pubspec in the additive researchspace package as proof the shipping app has been recovered.
-- Use feature/researchspace-foundation as the base for the reusable package. Run dart analyze and both verification tools. Bring the package into the correct Flutter checkout. If that checkout is unavailable, keep progressing in the package or an isolated demo and report the exact integration blocker. No APK modification, replacement of DeskSuite, or unrelated rewrite.
+- Use `feature/chatgpt-plugin` as the combined engineering branch; it already inherits the original feature/researchspace-foundation package. Read the [Unified Academic Engineering Master Prompt](../../docs/ACADEMIC_CONNECT_MASTER_PROMPT.md) for the coordinated app and plugin development, migration, safety and acceptance rules. Run dart analyze and both verification tools. Bring the package into the correct Flutter checkout. If that checkout is unavailable, keep progressing in the package or an isolated demo and report the exact integration blocker. No APK modification, replacement of DeskSuite, or unrelated rewrite.
 - Keep main and published builds untouched. Show proposed changes and verification before merge/release.
 
 ## 1. First two real vertical slices
